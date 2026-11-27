@@ -11,6 +11,7 @@ import {
   handleTouchMove,
 } from "./utils/mouseUtils";
 import setAnimations from "./utils/animationUtils";
+import { fixMouth } from "./utils/animationUtils";
 import setDreadPhysics from "./utils/dreadPhysics";
 import { setProgress } from "../Loading";
 
@@ -68,6 +69,8 @@ const Scene = () => {
       loadedCharacter = model;
       setChar(model);
       scene.add(model);
+      /* Aplicar fix de boca para que no quede hundida en la piel */
+      fixMouth(model);
       headBone = model.getObjectByName("spine006") || null;
       dreads = setDreadPhysics(model);
       screenLight = model.getObjectByName("screenlight") || null;
