@@ -14,6 +14,8 @@ const MOUTH_LAYERS: Record<string, number> = {
   lip_shadow: 4,
   gold_tooth: 5,
 };
+// Mueve la boca hacia adelante para que no quede hundida en la piel.
+const MOUTH_FORWARD = 0.08;
 
 const fixMouth = (root: THREE.Object3D) => {
   root.traverse((child: any) => {
