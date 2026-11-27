@@ -19,6 +19,7 @@ const fixMouth = (root: THREE.Object3D) => {
   root.traverse((child: any) => {
     const layer = MOUTH_LAYERS[child.name];
     if (layer === undefined || !child.isMesh) return;
+    child.position.z += MOUTH_FORWARD;
     child.castShadow = false;
     child.receiveShadow = false;
     child.renderOrder = layer;
