@@ -2,36 +2,7 @@ import * as THREE from "three";
 import { GLTF } from "three-stdlib";
 import { eyebrowBoneNames, typingBoneNames } from "../../../data/boneData";
 
-// Configuración para la boca - Evita que se hunda en la piel
-const MOUTH_FORWARD: number = 0.15; /* Aumentado de 0.08 para sobresalir un poco */
-const MOUTH_LAYERS: Record<string, number> = {
-  /* Las capas se definirán dinámicamente según los nombres de los mesh del personaje */
-};
-
-/* Ajusta la posición de los mesh de la boca para que no queden hundidos en la piel */
-export const fixMouth = (root: THREE.Object3D) => {
-  root.traverse((child: any) => {
-    const layer = MOUTH_LAYERS[child.name];
-    if (layer === undefined || !child.isMesh) return;
-    child.position.z += MOUTH_FORWARD;        /* Desplaza hacia adelante */
-    child.position.y += 0.02;                 /* Levanta ligeramente */
-    child.castShadow = false;
-    child.receiveShadow = false;
-    child.renderOrder = layer;
-    const materials = Array.isArray(child.material)
-      ? child.material
-      : [child.material];
-    materials.forEach((mat: THREE.Material) => {
-      mat.polygonOffset = true;
-      mat.polygonOffsetFactor = -layer * 0.3; /* Reducido para evitar z-fighting */
-      mat.polygonOffsetUnits = -layer * 0.3;
-      mat.side = THREE.FrontSide;
-      mat.needsUpdate = true;
-    });
-  });
-};
-
-const setAnimations = (gltf: GLTF) => {
+export const setAnimations = (gltf: GLTF) => {
   let character = gltf.scene;
   let mixer = new THREE.AnimationMixer(character);
   if (gltf.animations) {
@@ -91,7 +62,6 @@ const setAnimations = (gltf: GLTF) => {
         isHovering = true;
         eyeBrowUpAction.reset();
         eyeBrowUpAction.enabled = true;
-        eyeBrowUpAction.setEffectiveWeight(4);
         eyeBrowUpAction.fadeIn(0.5).play();
       }
     };
