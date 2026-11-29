@@ -20,7 +20,7 @@ const projects = [
     categoria: "Landing page",
     descripcion:
       "Landing oscura y dorada para una app de reservas de barberías y salones de belleza en Colombia.",
-    imagen: "/images/placeholder.webp",
+    imagen: "/images/tecnocorte.webp",
     enlace: "https://tecno-corte-proyecto.vercel.app/",
   },
 ];

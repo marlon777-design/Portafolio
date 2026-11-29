@@ -17,6 +17,8 @@ const imageUrls = [
   "/images/next2.webp",
   "/images/typescript.webp",
   "/images/javascript.webp",
+  "/images/threejs.webp",
+  "/images/gsap.webp",
 ];
 const textures = imageUrls.map((url) => textureLoader.load(url));
 

@@ -8,7 +8,6 @@ const stackFullStack = [
   "Python",
   "Django",
   "Node.js",
-  "Express",
   "PostgreSQL",
   "MySQL",
   "MongoDB",
