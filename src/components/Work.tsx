@@ -8,14 +8,6 @@ gsap.registerPlugin(useGSAP);
 
 const projects = [
   {
-    title: "Portafolio personal",
-    categoria: "Desarrollo web",
-    descripcion:
-      "Portafolio con un personaje 3D interactivo, animaciones de scroll y diseño responsivo.",
-    imagen: "/images/portafolio-hero.png",
-    enlace: "https://github.com/marlon777-design",
-  },
-  {
     title: "TECNOCORTE",
     categoria: "Landing page",
     descripcion:
@@ -42,6 +34,9 @@ const Work = () => {
   }
 
   setTranslateX();
+
+  // Con una sola tarjeta no hay desplazamiento horizontal: no se fija la sección.
+  if (translateX <= 0) return;
 
   let timeline = gsap.timeline({
     scrollTrigger: {
@@ -71,7 +66,11 @@ const Work = () => {
         <h2>
           Mis <span>proyectos</span>
         </h2>
-        <div className="work-flex">
+        <div
+          className={
+            projects.length === 1 ? "work-flex work-flex--single" : "work-flex"
+          }
+        >
           {projects.map((project, index) => (
             <div className="work-box" key={project.title}>
               <div className="work-info">

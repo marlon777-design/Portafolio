@@ -16,19 +16,17 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     window.innerWidth > 1024
   );
 
-  // En dispositivos táctiles el layout no cambia al girar la pantalla, así el personaje no se vuelve a montar.
   useEffect(() => {
-    const esTactil = navigator.maxTouchPoints > 0;
     const resizeHandler = () => {
       setSplitText();
-      if (!esTactil) setIsDesktopView(window.innerWidth > 1024);
+      setIsDesktopView(window.innerWidth > 1024);
     };
     resizeHandler();
     window.addEventListener("resize", resizeHandler);
     return () => {
       window.removeEventListener("resize", resizeHandler);
     };
-  }, []);
+  }, [isDesktopView]);
 
   return (
     <div className="container-main">

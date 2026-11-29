@@ -27,6 +27,11 @@
   padding-right: 120px;
   position: relative;
 }
+.work-flex--single {
+  margin-left: 0;
+  padding-right: 0;
+  justify-content: center;
+}
 .work-box {
   padding: 80px;
   display: flex;

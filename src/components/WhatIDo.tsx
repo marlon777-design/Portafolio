@@ -11,13 +11,12 @@ const stackFullStack = [
   "PostgreSQL",
   "MySQL",
   "MongoDB",
-  "HTML & CSS",
   "Git & GitHub",
   "Vercel",
   "Render",
 ];
 
-const stackAprendizaje = ["React", "Next.js", "Docker"];
+const stackAprendizaje = ["React", "Next.js"];
 
 const WhatIDo = () => {
   const containerRef = useRef<(HTMLDivElement | null)[]>([]);
