@@ -31,7 +31,7 @@ const Scene = () => {
     // Máximo pixelRatio 2: evita que el celular de alta densidad sature la GPU.
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(rect.width, rect.height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1;
     container.appendChild(renderer.domElement);
@@ -112,7 +112,7 @@ const Scene = () => {
       const delta = clock.getDelta();
       if (mixer) mixer.update(delta);
       if (dreads) dreads.update(delta);
-      renderer.render(scene, camera);
+      if (!document.hidden) renderer.render(scene, camera);
     };
     animate();
 

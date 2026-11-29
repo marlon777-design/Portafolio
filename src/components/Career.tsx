@@ -14,27 +14,27 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Aprendiz de desarrollo de software</h4>
-                <h5>SENA · Programa ADSO</h5>
+                <h4>Etapa práctica</h4>
+                <h5>Tecnoparque SENA Medellín</h5>
               </div>
               <h3>AHORA</h3>
             </div>
             <p>
-              Formación en análisis, diseño y desarrollo de software. Construyo
-              proyectos web mientras aprendo.
+              Práctica en un entorno real de desarrollo de software, construyendo
+              aplicaciones web con un equipo.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Etapa práctica</h4>
-                <h5>Tecnoparque SENA Medellín</h5>
+                <h4>Estudios</h4>
+                <h5>SENA</h5>
               </div>
-              <h3>PRÁCTICA</h3>
+              <h3>ANTES</h3>
             </div>
             <p>
-              Etapa práctica del programa ADSO, con experiencia en un entorno
-              real de desarrollo de software.
+              Formación en análisis, diseño y desarrollo de software. Construí
+              mis primeros proyectos web mientras aprendía.
             </p>
           </div>
         </div>

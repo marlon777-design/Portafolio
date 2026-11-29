@@ -57,6 +57,12 @@
   .about-me {
     padding: 0px;
     width: 50%;
+    box-sizing: border-box;
+    padding-right: 60px;
+    align-self: center;
+  }
+  .about-me p {
+    overflow-wrap: break-word;
   }
   .about-me p {
     font-size: 1.9vw;

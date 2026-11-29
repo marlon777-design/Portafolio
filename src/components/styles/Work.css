@@ -32,6 +32,9 @@
   padding-right: 0;
   justify-content: center;
 }
+.work-flex--single .work-box {
+  border-right: none;
+}
 .work-box {
   padding: 80px;
   display: flex;
