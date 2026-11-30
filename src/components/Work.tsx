@@ -11,7 +11,14 @@ const projects = [
     title: "TECNOCORTE",
     categoria: "Landing page",
     descripcion:
-      "Landing oscura y dorada para una app de reservas de barberías y salones de belleza en Colombia.",
+      "Sistema integral diseñado para optimizar la administración y operación diaria de una barbería, permitiendo manejar de forma digital procesos clave como:",
+    detalles: [
+      "Gestión de citas y reservas para clientes.",
+      "Control de personal (barberos) y horarios.",
+      "Administración de servicios y control interno del negocio.",
+    ],
+    cierre:
+      "Es uno de mis proyectos de desarrollo full-stack más destacados, combinando potencia en el backend con despliegues automatizados en la nube.",
     imagen: "/images/tecnocorte.webp",
     enlace: "https://tecno-corte-proyecto.vercel.app/",
   },
@@ -64,7 +71,15 @@ const Work = () => {
     <div className="work-section" id="work">
       <div className="work-container section-container">
         <h2>
-          Mis <span>proyectos</span>
+          {projects.length === 1 ? (
+            <>
+              Mi <span>proyecto</span>
+            </>
+          ) : (
+            <>
+              Mis <span>proyectos</span>
+            </>
+          )}
         </h2>
         <div
           className={
@@ -84,6 +99,14 @@ const Work = () => {
                 </div>
                 <h4>Tecnologías y funciones</h4>
                 <p>{project.descripcion}</p>
+                {project.detalles && (
+                  <ul className="work-list">
+                    {project.detalles.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+                {project.cierre && <p>{project.cierre}</p>}
               </div>
               <WorkImage
                 image={project.imagen}
